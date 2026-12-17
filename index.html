@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar Bangun Datar</title>
+  <meta name="description" content="Media interaktif Belajar Bangun Datar untuk siswa kelas V SD">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1F2A5A; font-family: "Trebuchet MS", Arial, sans-serif; }
+    #wadah { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    /* jaga rasio 16:9 (1280 x 720) dan pas di layar */
+    #wadah ruffle-player, #wadah ruffle-object, #wadah ruffle-embed {
+      width: min(100vw, 177.78vh);
+      height: min(56.25vw, 100vh);
+    }
+    #tombolLayar {
+      position: fixed; right: 12px; bottom: 12px; z-index: 10;
+      padding: 8px 14px; border: 0; border-radius: 999px;
+      background: rgba(255,255,255,.9); color: #1F2A5A; font-weight: bold; cursor: pointer;
+    }
+    #pesan { color: #fff; text-align: center; padding: 24px; display: none; }
+  </style>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",
+      unmuteOverlay: "visible",     // anak cukup klik sekali untuk menyalakan suara
+      letterbox: "on",
+      splashScreen: true,
+      contextMenu: "rightClickOnly",
+      showSwfDownload: false,
+      allowNetworking: "all",       // perlu untuk kirim skor ke Google Sheet
+      upgradeToHttps: true,
+      warnOnUnsupportedContent: false
+    };
+  </script>
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+  <div id="wadah"></div>
+  <p id="pesan">Game gagal dimuat. Coba muat ulang halaman, atau buka dengan Chrome / Edge terbaru.</p>
+  <button id="tombolLayar" type="button">⛶ Layar penuh</button>
+  <script>
+    window.addEventListener("load", function () {
+      var wadah = document.getElementById("wadah");
+      try {
+        var ruffle = window.RufflePlayer.newest();
+        var player = ruffle.createPlayer();
+        wadah.appendChild(player);
+        player.ruffle ? player.ruffle().load("game.swf") : player.load("game.swf");
+      } catch (e) {
+        document.getElementById("pesan").style.display = "block";
+        console.error(e);
+      }
+      document.getElementById("tombolLayar").addEventListener("click", function () {
+        var el = document.documentElement;
+        if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen();
+        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+    });
+  </script>
+</body>
+</html>
